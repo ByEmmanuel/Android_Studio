@@ -1,7 +1,9 @@
 package com.first.demo_01;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
@@ -39,5 +41,29 @@ public class MainActivity extends AppCompatActivity {
 
             builder.show();
         });
+
+        EditText textoPssword = findViewById(R.id.textoContraseña);
+
+
+        // boton para la calculadora
+        Button btnCalculadora = findViewById(R.id.btnToCalculadora);
+        btnCalculadora.setOnClickListener(view -> {
+            if (textoPssword.getText().toString().trim().equals("Admin")){
+                Intent intent = new Intent(MainActivity.this, CalculadoraActivity.class);
+                startActivity(intent);
+            }else{
+                AlertDialog.Builder builder =
+                        new AlertDialog.Builder(MainActivity.this);
+
+                builder.setTitle("Mensaje del sistema")
+                        .setMessage("Contraseña Incorrecta.")
+                        .setPositiveButton("NO", (dialog, which) -> dialog.dismiss());
+
+                builder.show();
+            }
+
+        });
+
+
     }
 }
