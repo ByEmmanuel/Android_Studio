@@ -1,43 +1,46 @@
 package com.first.demo_01;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AlertDialog;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+    private TextView userInfoTextView;
+
+    private final ActivityResultLauncher<Intent> startForResult = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == AppCompatActivity.RESULT_OK && result.getData() != null) {
+                    String userInput = result.getData().getStringExtra("userInput");
+                    userInfoTextView.setText(userInput);
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        // Insets handling
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        userInfoTextView = findViewById(R.id.userInfoTextView);
+
+        Button btnOne = findViewById(R.id.btnOne);
+        btnOne.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, MainActivity2.class);
+            startForResult.launch(intent);
         });
 
-        // 🔹 Button logic
-        Button btnAlert = findViewById(R.id.button);
+        Button btnTwo = findViewById(R.id.btnTwo);
+        btnTwo.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, MainActivity3.class)));
 
-        btnAlert.setOnClickListener(view -> {
-
-            AlertDialog.Builder builder =
-                    new AlertDialog.Builder(MainActivity.this);
-
-            builder.setTitle("Mensaje del sistema")
-                    .setMessage("ALERTA PRESIDENCIAL.")
-                    .setPositiveButton("NO", (dialog, which) -> dialog.dismiss());
-
-            builder.show();
-        });
+        // Button btnThree = findViewById(R.id.btnThree);
+        // btnThree.setOnClickListener(v ->
+        //        startActivity(new Intent(MainActivity.this, MainActivity.class)));
     }
 }
